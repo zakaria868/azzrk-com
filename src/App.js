@@ -25,15 +25,8 @@ import persent from './assets/images/pic-home/persent.png';
 import person from './assets/images/pic-home/person.png';
 import NavComponents from './components/NavComponents';
 
-
-
-
-
-
-
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import BlogDetails from './pages/BlogDetails/BlogDetails'; // عدّل المسار حسب مشروعك
-
 
 import { Link } from 'react-router-dom';
 
@@ -67,14 +60,8 @@ function App() {
   return (
     <>
     
-
            <Navcomponents></Navcomponents> 
-
-
-
-             
-
-        
+    
    <div className="carousel-wrapper mb-30">
 
   <Carousel controls={false} indicators={false} interval={1000}>
@@ -101,14 +88,10 @@ function App() {
   </div>
 </div>
 
-      
-
       {/* Carousel */}
       <Container>
         <Row>
-      
-
-
+    
         </Row>
 
         {/* Cards */}
@@ -151,7 +134,7 @@ function App() {
   className="jumbotron"
   style={{ direction: 'rtl', textAlign: 'right', position: 'relative' }}
 >
-  <h1 className="display-4">أحدث المنتجات</h1>
+  <h1 className="display-4 fw-bold">أحدث المنتجات</h1>
  <p className="lead">
   <span className="">أحدث التصاميم</span> العصرية للفساتين بجودة عالية وأناقة تناسب جميع <br />المناسبات والأذواق.
 </p>
@@ -180,9 +163,13 @@ function App() {
 </div>
 
         </Row>
-        {/*start cards producrs*/}
+
+
+
+
+        {/*start cards producrs 1*/}
    {products.reduce((rows, product, index) => {
-  if (index % 3 === 0) rows.push([]); // 3 كروت في الصف للكمبيوتر
+  if (index % 4 === 0) rows.push([]); // 3 كروت في الصف للكمبيوتر
   rows[rows.length - 1].push(product);
   return rows;
 }, []).map((row, rowIndex) => (
@@ -193,24 +180,26 @@ function App() {
         xs={12}
         sm={6}
         md={6}
-        lg={4}
-        className="d-flex justify-content-center mb-4"
+        lg={3}
+        className="d-flex justify-content-center mb-3"
       >
         <Card
           style={{
             backgroundColor: '#ECFFEC',
             width: '100%',
             maxWidth: '18rem',
+            
             border: 'none',
             cursor: 'pointer',
             position: 'relative'
           }}
           onClick={() => navigate(`/product/${product.id}`)}
         >
+          <div className="square-card">
           <Card.Img variant="top" src={getImageUrl(product.image)} />
           <div className="starandnumber">
-            <span><img src={number} alt="number" /></span>
-            <span><img src={star} alt="star" /></span>
+            <span><img className='custom-bg-color' src={number} alt="number" /></span>
+            <span><img className='custom-bg-color' src={star} alt="star" /></span>
           </div>
           <Card.Body className="align-right-text">
             <Card.Title>{product.name}</Card.Title>
@@ -228,37 +217,50 @@ function App() {
               </Button>
             </div>
           </Card.Body>
+        </div>
+
         </Card>
       </Col>
     ))}
   </Row>
 ))}
 
+ {/* end card products 1*/}
 
-        {/* end card products*/}
 </Container>
+
         {/* Image */}
       <Container fluid>
   <Row className="my-5">
-    <div className="position-relative">
-      <img src={ahdastasamem} alt="Rectangle Rosasy" style={{ width: "100%" }} />
+    <div className="position-relative"><img
+  src={ahdastasamem}
+  alt="Rectangle Rosasy"
+  className="custom-image"
+/>
+
       <div className="position-absolute">
         <p className="lead">
           <span className="arabic-highlight">أحدث التصاميم </span>
           <span className="arabic-style">العصرية للفساتين بجودة عالية</span>.
         </p>
-        <ButtonComponent />
+        <ButtonComponent className="custom-btn" />
+
       </div>
     </div>
   </Row>
 </Container>
 
+     
+     
+     
       <Container>   
-       
-      <Row>
-    <Col>
+        {/* بداية كروت المنتجات التانية*/}
+      <Row className="g-0 ">
+
+    <Col xs={12} sm={6} md={4}>
 <Card 
-  style={{ backgroundColor: '#ECFFEC', width: '18rem', border: 'none', cursor: 'pointer' }}
+className="custom-card"
+  style={{ backgroundColor: '#ccffcc',width:'100',  border: 'none', cursor: 'pointer' }}
   onClick={() => navigate('/BlogDetails')}
 
 >
@@ -287,9 +289,10 @@ function App() {
 </Card>
 </Col>
 
-    <Col>
+    <Col xs={12} sm={6} md={4}>
 <Card 
-  style={{ backgroundColor: '#ECFFEC', width: '18rem', border: 'none', cursor: 'pointer' }}
+className="custom-card"
+  style={{ backgroundColor: '#ECFFEC',width:'100',  border: 'none', cursor: 'pointer' }}
   onClick={() => navigate('/BlogDetails')}
 
 >
@@ -318,9 +321,10 @@ function App() {
 </Card>
 </Col>
 
-    <Col>
+    <Col xs={12} sm={6} md={4}>
 <Card 
-  style={{ backgroundColor: '#ECFFEC', width: '18rem', border: 'none', cursor: 'pointer' }}
+className="custom-card"
+  style={{ backgroundColor: '#ECFFEC',  border: 'none', cursor: 'pointer' }}
   onClick={() => navigate('/BlogDetails')}
 
 >
@@ -354,10 +358,12 @@ function App() {
 
 
 
-     <Row>
-    <Col>
+     <Row className="g-0">
+
+    <Col xs={12} sm={6} md={4}>
 <Card 
-  style={{ backgroundColor: '#ECFFEC', width: '18rem', border: 'none', cursor: 'pointer' }}
+className="custom-card"
+  style={{ backgroundColor: '#ECFFEC',  border: 'none', cursor: 'pointer' }}
   onClick={() => navigate('/BlogDetails')}
 
 >
@@ -386,9 +392,10 @@ function App() {
 </Card>
 </Col>
 
-    <Col>
+    <Col xs={12} sm={6} md={4}>
 <Card 
-  style={{ backgroundColor: '#ECFFEC', width: '18rem', border: 'none', cursor: 'pointer' }}
+className="custom-card"
+  style={{ backgroundColor: '#ECFFEC',  border: 'none', cursor: 'pointer' }}
   onClick={() => navigate('/BlogDetails')}
 
 >
@@ -417,9 +424,10 @@ function App() {
 </Card>
 </Col>
 
-    <Col>
+    <Col xs={12} sm={6} md={4}>
 <Card 
-  style={{ backgroundColor: '#ECFFEC', width: '18rem', border: 'none', cursor: 'pointer' }}
+className="custom-card"
+  style={{ backgroundColor: '#ECFFEC',  border: 'none',  cursor: 'pointer' }}
   onClick={() => navigate('/BlogDetails')}
 
 >
@@ -452,7 +460,7 @@ function App() {
      </Row>
 
     
-
+ {/* نهاية كروت المنتجات التانية*/}
 
 
 

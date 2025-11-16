@@ -35,7 +35,7 @@
   justify-content: flex-end;
 }
 
-.top-banner .icon-circle {
+.top-banner, .icon-circle {
   width: 32px;
   height: 32px;
   border-radius: 50%;
@@ -51,6 +51,8 @@
 .top-banner .icon-circle:hover {
   background-color: #555;
 }
+
+
 
 /* ==== استجابة للشاشات الصغيرة ==== */
 @media (max-width: 768px) {
@@ -123,7 +125,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 15px 30px;
-  flex-wrap: wrap;
+  flex-wrap:nowrap;
   background-color: #fff;
 width: 100%;
 
@@ -525,5 +527,78 @@ width: 100%;
 
 
 /*الجزء الخاص بتعديل شات جى بى تى ليجعل الناف بار متجاوب*/
+
+.navbar-toggler {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.navbar-toggler-icon {
+  width: 25px;
+  height: 3px;
+  background-color: #333;
+  display: block;
+  position: relative;
+}
+.navbar-toggler-icon::before,
+.navbar-toggler-icon::after {
+  content: "";
+  width: 25px;
+  height: 3px;
+  background-color: #333;
+  position: absolute;
+  left: 0;
+  transition: 0.3s;
+}
+.navbar-toggler-icon::before {
+  top: -8px;
+}
+.navbar-toggler-icon::after {
+  top: 8px;
+}
+
+.navbar-collapse {
+  display: none;
+}
+.navbar-collapse.show {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .navbar-collapse {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .navbar-toggler {
+    display: none;
+  }
+
+
+  .nav-links {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0;
+  display: flex;
+  flex-wrap: wrap; /* ✅ هذا السطر هو السر */
+  justify-content: center;
+  gap: 12px;
+}
+
+}
+
+@media (max-width: 768px){
+  .nav-links {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0;
+  display: flex;
+  flex-wrap: wrap; /* ✅ هذا السطر هو السر */
+  justify-content: center;
+  gap: 12px;
+}
+}
+
 
 

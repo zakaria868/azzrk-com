@@ -272,8 +272,9 @@ body {
 
    .display-4 {
     position: absolute;
-    top: 20px;
-    font-size: 14px;
+    top: -40px;
+    font-size: 50px;
+    font-weight: bold;
   }
 
    .lead {
@@ -295,6 +296,22 @@ body {
   bottom: -270px;
   font-size: 0px;
  }
+
+ .custom-image {
+  width: 100%;
+  height: 600px; /* الطول اللي انت عايزه */
+  object-fit: cover; /* عشان الصورة ما تتشوّش */
+}
+.position-absolute {
+  position: absolute;
+  left: 50%;
+  bottom: 180px; /* المسافة من أسفل الصورة */
+  transform: translateX(-50%);
+  text-align: center;
+  color: white;
+  transition: all 0.3s ease;
+}
+
 }
 
 
@@ -309,13 +326,127 @@ body {
 }
 
 
+/* الزر في الوضع العادي (كمبيوتر) */
+.custom-btn {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 100px; /* المسافة من تحت - زود أو قلل حسب ذوقك */
+  transition: all 0.3s ease;
+}
+
+/* لما الشاشة تصغر (موبايل أو تابلت) */
+@media (max-width: 768px) {
+  .custom-btn {
+    bottom: -80px; /* الزر يطلع لفوق */
+  }
+}
+
+
+
+@media (max-width: 768px) {
+
+  .custom-card {
+  background-color: #ECFFEC;
+  border: none;
+  cursor: pointer;
+  height: 100%;
+  transition: transform 0.3s ease;
+}
+
+.custom-card:hover {
+  transform: translateY(-5px); /* حركة بسيطة عند المرور */
+}
+
+}
+/* 1الكلاس دا الداخلى اللى بغير منه لون خلفية الصورة بتاعت المنتجات*/
+.card-img-top {
+  background-color: rgb(236 ,255 ,236) !important; /* لون خلفية رمادي فاتح مثلاً */
+  padding: 5px;             /* لو حابب تسيب مسافة بين الصورة والخلفية */
+   border: none !important;
+  outline: none !important;
+  border-radius: 0 !important;
+  width: 100%;
+  height: 70%;
+  
+}
+/* 1 الكلاس دا الداخلى اللى بغير منه لون خلفية الصورة بتاعت المنتجات*/
+
+
+
+/*التعديل عشان اخلى الكارد بتاع المنتجات مربع الشكل*/
+
+/*التعديل عشان اخلى الكارد بتاع المنتجات مربع الشكل*/
+
+
+
+.square-card {
+  max-width: 16rem; /* بدل 18rem */
+}
 
 
 
 
+/*إرجاع لون خلفية الزرار بتاع المنتجات 1 الى شفاف*/
+.btn-transparent {
+  background-color: transparent !important;
+  border: none !important;
+  color: inherit !important; /* يخلي اللون زي النص حواليه */
+  box-shadow: none !important;
+}
+
+/*إرجاع لون خلفية الزرار بتاع المنتجات 1الى شفاف*/
 
 
 
+/*عمل لون خلفية النجمة بتاعت كارد المنتجات 1 شفافة*/
+.custom-bg-color{
+   background-color: transparent !important;
+   border: none !important; 
+}
+
+
+/*عمل لون خلفية النجمة بتاعت كارد المنتجات 1 شفافة*/
+
+
+/*التحكم فى طول وعرض كروت المنتجات اللى تحت*/
+/* 🌿 التحكم الكامل في الكروت السفلية */
+.custom-card {
+  background-color: #ECFFEC;
+  border: none;
+  cursor: pointer;
+  width: 100% !important;   
+  height: 320px !important; 
+   
+  border-radius: 10px;
+  overflow: hidden;          
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s ease;
+}
 
 
 
+/* تأثير بسيط عند المرور */
+.custom-card:hover {
+  transform: translateY(-5px);
+}
+
+/* طول وعرض الصورة بتاعت المنتجات اللى تحت */
+.custom-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+
+/* جسم الكارد2 (النصوص والأزرار) */
+.custom-card .card-body {
+  padding: 15px;
+  text-align: right;
+  direction: rtl;
+}
+
+
+/*التحكم فى طول وعرض كروت المنتجات اللى تحت*/

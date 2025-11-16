@@ -1,41 +1,43 @@
 import React, { useEffect, useState } from "react";
-import NavComponents from "../../components/NavComponents";
-import FooterComponents from "../../components/FooterComponents";
-import { Container, Row, Col, Spinner } from "react-bootstrap";
-import iconhome from "../../assets/images/iconhome.png";
 import "./Profile.css";
-
+import NanComponents from '../../components/NavComponents';
 const Profile = () => {
-  const [profile, setProfile] = useState(null);
+  const [profile, setProfile] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    address: "",
+  });
   const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
 
+  // 📦 جلب بيانات المستخدم
   useEffect(() => {
-    const token = localStorage.getItem("token"); // ✅ تعريف التوكن هنا قبل الاستخدام
-
     const fetchProfile = async () => {
-      try {
-        if (!token) {
-          setError("يجب تسجيل الدخول أولاً للوصول إلى الملف الشخصي.");
-          setLoading(false);
-          return;
-        }
+      const token = localStorage.getItem("token");
+      if (!token) {
+        setError("لم يتم العثور على رمز الدخول. سجل الدخول أولاً.");
+        setLoading(false);
+        return;
+      }
 
+      try {
         const response = await fetch("https://maxim-test.courseszone-eg.com/api/profile", {
-          method: "GET",
           headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${token}`,
+            Authorization: `Bearer ${token}`,
           },
         });
 
+        if (!response.ok) throw new Error("حدث خطأ أثناء جلب البيانات");
+
         const data = await response.json();
-
-        if (!response.ok) {
-          throw new Error(data.message || "فشل تحميل البيانات.");
-        }
-
-        setProfile(data.user || data);
+        setProfile({
+          name: data.name || "",
+          email: data.email || "",
+          phone: data.phone || "",
+          address: data.address || "",
+        });
       } catch (err) {
         setError(err.message);
       } finally {
@@ -44,61 +46,104 @@ const Profile = () => {
     };
 
     fetchProfile();
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, []);
 
-  return (
-    <>
-      <NavComponents />
+  // ✏️ تحديث القيم في الفورم
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setProfile((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
 
-      <div className="breadcrumb-container">
-        <div className="breadcrumb-text">
-          <span className="home-icon">
-            <img src={iconhome} alt="homeIcon" />
-          </span>
-          <span>الرئيسية &lt; الملف الشخصي</span>
+  // 💾 حفظ التعديلات
+  const handleSave = async (e) => {
+    e.preventDefault();
+    setSaving(true);
+
+    const token = localStorage.getItem("token");
+
+    try {
+      const response = await fetch("https://maxim-test.courseszone-eg.com/api/profile", {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(profile),
+      });
+
+      if (!response.ok) throw new Error("فشل حفظ التعديلات");
+
+      alert("تم حفظ البيانات بنجاح ✅");
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  // 🧭 عرض الحالات المختلفة
+  if (loading) return <p>جارٍ تحميل البيانات...</p>;
+  if (error) return <p style={{ color: "red" }}>⚠️ خطأ: {error}</p>;
+
+ return (
+  <>
+  <div className="profile-container">
+    <div className="profile-box">
+      <h2>الملف الشخصي</h2>
+
+      <form onSubmit={handleSave}>
+        <div>
+          <label>الاسم</label>
+          <input
+            name="name"
+            value={profile.name}
+            onChange={handleChange}
+            type="text"
+          />
         </div>
-      </div>
 
-      <Container className="mt-5 mb-5" dir="rtl">
-        <Row className="justify-content-center">
-          <Col md={8} lg={6}>
-            <div className="profile-card shadow-sm p-4 bg-white rounded">
-              <h3 className="text-center mb-4">الملف الشخصي</h3>
+        <div>
+          <label>البريد الإلكتروني</label>
+          <input
+            name="email"
+            value={profile.email}
+            onChange={handleChange}
+            type="email"
+          />
+        </div>
 
-              {loading && (
-                <div className="text-center my-4">
-                  <Spinner animation="border" variant="success" />
-                  <p className="mt-2">جارٍ تحميل البيانات...</p>
-                </div>
-              )}
+        <div>
+          <label>رقم الهاتف</label>
+          <input
+            name="phone"
+            value={profile.phone}
+            onChange={handleChange}
+            type="text"
+          />
+        </div>
 
-              {error && (
-                <div className="text-center text-danger">❌ {error}</div>
-              )}
+        <div>
+          <label>العنوان</label>
+          <input
+            name="address"
+            value={profile.address}
+            onChange={handleChange}
+            type="text"
+          />
+        </div>
 
-              {!loading && profile && (
-                <div>
-                  <p><strong>الاسم:</strong> {profile.name}</p>
-                  <p><strong>البريد الإلكتروني:</strong> {profile.email}</p>
-                  {profile.phone && <p><strong>رقم الهاتف:</strong> {profile.phone}</p>}
-                  {profile.address && <p><strong>العنوان:</strong> {profile.address}</p>}
-                  {profile.created_at && <p><strong>تاريخ الإنشاء:</strong> {profile.created_at}</p>}
-                </div>
-              )}
+        <button type="submit" disabled={saving}>
+          {saving ? "جارٍ الحفظ..." : "حفظ التعديلات"}
+        </button>
+      </form>
+    </div>
+  </div>
+</>
 
-              {!loading && !error && !profile && (
-                <div className="text-center text-muted">
-                  ⚠️ لا توجد بيانات متاحة
-                </div>
-              )}
-            </div>
-          </Col>
-        </Row>
-      </Container>
-
-      <FooterComponents />
-    </>
-  );
+);
 };
 
 export default Profile;

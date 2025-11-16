@@ -6,7 +6,7 @@ function BgColorExample() {
   <Card
   bg="light"
   text="dark"
-  style={{ width: '100%', maxWidth: '800px', margin: 'auto' }}
+  style={{  margin: 'auto' }}
   className="mb-2 "
   dir="rtl"
 >

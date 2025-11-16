@@ -60,11 +60,14 @@ const ContactUs = () => {
           <Branches />
         </Col>
         <Col className="image-container">
-          <img className="space-sora" src={soratcontactus} alt="صورة تواصل معنا" />
+        <div className="">
+          <img className=" space-sora-relative" src={soratcontactus} alt="صورة تواصل معنا" />
 
           {/* Branchcard في منتصف الصورة */}
           <div className="branchcard-overlay">
-            <Branchcard />
+           <Branchcard className="custm-branch-card" />
+
+          </div>
           </div>
         </Col>
 

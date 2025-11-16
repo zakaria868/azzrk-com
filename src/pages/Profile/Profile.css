@@ -1,37 +1,75 @@
-.profile-card {
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  background-color: #fff;
-  padding: 25px;
-  font-family: "Cairo", sans-serif;
-}
-
-.profile-card h3 {
-  color: #1f1f1f;
-  font-weight: 700;
-}
-
-.profile-card p {
-  font-size: 16px;
-  color: #444;
-  margin-bottom: 10px;
-}
-
-.breadcrumb-container {
-  position: relative;
-  direction: rtl;
-  padding: 10px 20px;
+/* 🌿 تنسيق عام للصفحة */
+.profile-container {
   display: flex;
+  justify-content: center;
   align-items: center;
-  color: #1f1f1f;
-  font-weight: bold;
-  font-size: 20px;
-  background-color: #ccffcc;
-  height: 69px;
+  min-height: 90vh;
+  background-color: #f8f9fa;
+  direction: rtl;
+  font-family: "Tajawal", sans-serif;
 }
 
-.home-icon img {
-  width: 25px;
-  height: 25px;
-  margin-left: 8px;
+/* 📋 الصندوق (الفورم) */
+.profile-box {
+  background: #fff;
+  padding: 30px 40px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 420px; /* العرض الصغير المتناسق */
+}
+
+/* 🧾 العناوين */
+.profile-box h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* 🧩 الحقول */
+.profile-box form div {
+  margin-bottom: 15px;
+}
+
+.profile-box label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #555;
+}
+
+.profile-box input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+  transition: border-color 0.2s;
+}
+
+.profile-box input:focus {
+  border-color: #0d6efd;
+  outline: none;
+}
+
+/* 💾 زر الحفظ */
+.profile-box button {
+  width: 100%;
+  padding: 10px 0;
+  background-color: #0d6efd;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.profile-box button:hover {
+  background-color: #0b5ed7;
+}
+
+.profile-box button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
 }
